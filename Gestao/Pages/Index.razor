@@ -1,0 +1,35 @@
+﻿@page "/gestao"
+@attribute [Authorize(Roles = "Administrador,Funcionario")]
+@layout GestaoLayout
+
+<h3>Dashboard de Gestão</h3>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Produtos</h5>
+                <p class="card-text">Gerir ativação, preços e stocks.</p>
+                <a href="gestao/produtos" class="btn btn-light">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Encomendas</h5>
+                <p class="card-text">Confirmar, rejeitar, expedir.</p>
+                <a href="gestao/encomendas" class="btn btn-light">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Utilizadores</h5>
+                <p class="card-text">Ativar/desativar contas.</p>
+                <a href="gestao/utilizadores" class="btn btn-light">Abrir</a>
+            </div>
+        </div>
+    </div>
+</div>

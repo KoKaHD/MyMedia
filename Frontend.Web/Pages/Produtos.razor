@@ -1,0 +1,30 @@
+﻿@page "/produtos"
+@inject ApiService Api
+
+<h3>Produtos</h3>
+
+<div class="row">
+    @if (produtos == null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        foreach (var p in produtos)
+        {
+            <ProductCard Nome="@p.Nome"
+                         Descricao="@p.Descricao"
+                         PrecoFinal="@p.PrecoFinal"
+                         Imagem="@p.ImagemUrl" />
+        }
+    }
+</div>
+
+@code {
+    private List<Produto>? produtos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        produtos = await Api.GetProdutosAsync();
+    }
+}

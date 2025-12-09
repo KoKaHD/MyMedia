@@ -1,0 +1,84 @@
+﻿@page "/gestao/produtos/editar/{id:int}"
+@attribute [Authorize(Roles = "Administrador,Funcionario")]
+@layout GestaoLayout
+@inject GestaoService Service
+@inject NavigationManager Nav
+
+<h3>Editar Produto</h3>
+
+@if (produto == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <EditForm Model="@produto" OnValidSubmit="HandleValidSubmit">
+        <div class="mb-3">
+            <label>Nome</label>
+            <InputText @bind-Value="produto.Nome" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Descrição</label>
+            <InputTextArea @bind-Value="produto.Descricao" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Preço Base</label>
+            <InputNumber @bind-Value="produto.PrecoBase" class="form-control" readonly />
+        </div>
+        <div class="mb-3">
+            <label>Preço Final</label>
+            <InputNumber @bind-Value="produto.PrecoFinal" class="form-control" readonly />
+        </div>
+        <div class="mb-3">
+            <label>Stock</label>
+            <InputNumber @bind-Value="produto.Stock" class="form-control" />
+        </div>
+        <div class="mb-3 form-check">
+            <InputCheckbox @bind-Value="produto.Ativo" class="form-check-input" />
+            <label class="form-check-label">Ativo</label>
+        </div>
+        <div class="mb-3 form-check">
+            <InputCheckbox @bind-Value="produto.Visivel" class="form-check-input" />
+            <label class="form-check-label">Visível</label>
+        </div>
+
+        <h5>Aplicar Percentagem</h5>
+        <div class="input-group mb-3" style="max-width:300px">
+            <InputNumber @bind-Value="percentagem" class="form-control" min="0" max="200" />
+            <button type="button" class="btn btn-outline-secondary" @onclick="AplicarPercentagem">Aplicar %</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="gestao/produtos" class="btn btn-outline-secondary">Cancelar</a>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Produto? produto;
+    private decimal percentagem = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        produto = await Service.GetProdutoAsync(Id);
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        if (produto != null)
+        {
+            await Service.UpdateProdutoAsync(produto);
+            Nav.NavigateTo("gestao/produtos");
+        }
+    }
+
+    private async Task AplicarPercentagem()
+    {
+        if (produto != null)
+        {
+            await Service.AplicarPercentagemAsync(Id, percentagem);
+            produto = await Service.GetProdutoAsync(Id);
+        }
+    }
+}

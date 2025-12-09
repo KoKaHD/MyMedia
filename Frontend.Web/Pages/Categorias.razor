@@ -1,0 +1,34 @@
+﻿@page "/categorias"
+@inject ApiService Api
+
+<h3>Categorias</h3>
+
+<div class="row">
+    @if (categorias == null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        foreach (var c in categorias)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@c.Nome</h5>
+                        <a href="categorias/@c.Id/produtos" class="btn btn-sm btn-outline-primary">Ver Produtos</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private List<Categoria>? categorias;
+
+    protected override async Task OnInitializedAsync()
+    {
+        categorias = await Api.GetCategoriasAsync();
+    }
+}

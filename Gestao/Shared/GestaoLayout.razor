@@ -1,0 +1,25 @@
+﻿@inherits LayoutComponentBase
+
+<div class="d-flex">
+    <nav class="bg-dark text-white p-3" style="width: 200px;">
+        <h5>MyMEDIA Gestão</h5>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <NavLink class="nav-link text-white" href="gestao" Match="NavLinkMatch.All">Dashboard</NavLink>
+            </li>
+            <li class="nav-item">
+                <NavLink class="nav-link text-white" href="gestao/produtos">Produtos</NavLink>
+            </li>
+            <li class="nav-item">
+                <NavLink class="nav-link text-white" href="gestao/encomendas">Encomendas</NavLink>
+            </li>
+            <li class="nav-item">
+                <NavLink class="nav-link text-white" href="gestao/utilizadores">Utilizadores</NavLink>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="flex-grow-1 p-4">
+        @Body
+    </main>
+</div>

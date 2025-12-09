@@ -1,0 +1,51 @@
+﻿@page "/gestao/encomendas"
+@attribute [Authorize(Roles = "Administrador,Funcionario")]
+@layout GestaoLayout
+@inject GestaoService Service
+
+<h3>Encomendas</h3>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Data</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in encomendas)
+        {
+            <tr>
+                <td>@e.Id</td>
+                <td>@e.Cliente.NomeCompleto</td>
+                <td>@e.DataCriacao.ToShortDateString()</td>
+                <td>@e.Total.ToString("C")</td>
+                <td>@e.Estado</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-success" @onclick='() => MudarEstado(e.Id, "Paga")'>Paga</button>
+                    <button class="btn btn-sm btn-outline-warning" @onclick='() => MudarEstado(e.Id, "Expedida")'>Expedida</button>
+                    <button class="btn btn-sm btn-outline-danger" @onclick='() => MudarEstado(e.Id, "Cancelada")'>Cancelar</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Encomenda> encomendas = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        encomendas = await Service.GetEncomendasAsync();
+    }
+
+    private async Task MudarEstado(int id, string estado)
+    {
+        await Service.UpdateEstadoEncomendaAsync(id, estado);
+        encomendas = await Service.GetEncomendasAsync();
+    }
+}

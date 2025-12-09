@@ -1,0 +1,43 @@
+﻿@page "/gestao/produtos"
+@attribute [Authorize(Roles = "Administrador,Funcionario")]
+@layout GestaoLayout
+@inject GestaoService Service
+
+<h3>Produtos</h3>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Fornecedor</th>
+            <th>Preço Base</th>
+            <th>Preço Final</th>
+            <th>Ativo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in produtos)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>@p.Fornecedor.NomeCompleto</td>
+                <td>@p.PrecoBase.ToString("C")</td>
+                <td>@p.PrecoFinal.ToString("C")</td>
+                <td>@(p.Ativo ? "Sim" : "Não")</td>
+                <td>
+                    <a href="gestao/produtos/editar/@p.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Produto> produtos = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        produtos = await Service.GetProdutosAsync();
+    }
+}

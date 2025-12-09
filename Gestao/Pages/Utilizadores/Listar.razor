@@ -1,0 +1,47 @@
+﻿@page "/gestao/utilizadores"
+@attribute [Authorize(Roles = "Administrador,Funcionario")]
+@layout GestaoLayout
+@inject GestaoService Service
+
+<h3>Utilizadores</h3>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Ativo</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in utilizadores)
+        {
+            <tr>
+                <td>@u.NomeCompleto</td>
+                <td>@u.Email</td>
+                <td>@(u.Ativo ? "Sim" : "Não")</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-secondary" @onclick="() => ToggleAtivo(u.Id)">
+                        @(u.Ativo ? "Desativar" : "Ativar")
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Utilizador> utilizadores = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        utilizadores = await Service.GetUtilizadoresAsync();
+    }
+
+    private async Task ToggleAtivo(string id)
+    {
+        await Service.ToggleAtivoAsync(id);
+        utilizadores = await Service.GetUtilizadoresAsync();
+    }
+}

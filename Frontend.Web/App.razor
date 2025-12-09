@@ -1,0 +1,10 @@
+﻿<Router AppAssembly="@typeof(App).Assembly" AdditionalAssemblies="new[] { typeof(Frontend.RCL.Shared.MainLayout).Assembly }">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p>Desculpe, nada foi encontrado neste endereço.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
